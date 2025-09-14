@@ -1,0 +1,23 @@
+ipaddress = input("Enter an IP address: ")
+ipvalidation = True  
+
+parts = ipaddress.split(".")
+
+
+if len(parts) == 4:
+    for byte in parts:
+        if not byte.isdigit():   
+            print("Invalid IP: contains non-numeric characters")
+            ipvalidation = False
+            break
+        value = int(byte)
+        if not (0 <= value <= 255):
+            print("Invalid IP: byte out of range (0-255)")
+            ipvalidation = False
+            break
+else:
+    print("Invalid IP: must have exactly 4 bytes")
+    ipvalidation = False
+
+if ipvalidation:
+    print(f"Your IP address {ipaddress} is valid")
